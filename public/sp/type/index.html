@@ -513,6 +513,14 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player@3"></script>
   <link rel="preload" as="image" href="/sp/type/avatar.png">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','2188108188748456');
+    fbq('track','PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2188108188748456&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
   <div class="phone-container">
@@ -918,6 +926,7 @@
         await sayStatus('Your access to withdraw your commission will be granted after this short explanatory video', 'alert');
         var redirected = false;
         function redirectToCheckout() {
+          try { if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { value: 9.90, currency: 'USD' }); } catch(e) {}
           if (redirected) return;
           redirected = true;
           var params = getGlobalSearchParams();
